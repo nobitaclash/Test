@@ -59,7 +59,8 @@ mở trình duyệt thử lại từng lỗi đã sửa trên cả Desktop và M
 Còn lỗi thì quay lại bước C trong cùng vòng (không tính là vòng mới). Chưa thật sự kiểm thì không ghi PASS.
 
 **E. Tích hợp.** Commit rõ ràng, đồng bộ với main mới nhất, chạy lại kiểm tra, push nhánh, mở hoặc cập nhật PR,
-ghi commit hash và link PR vào báo cáo. Dọn worktree, nhánh tạm đã gộp, browser, dev server do bạn tạo.
+ghi commit hash và link PR vào báo cáo. Nếu có `product/STATE.md`, cập nhật dòng của tính năng liên quan
+(chặng `quality`, trạng thái `chờ merge`, số PR). Dọn worktree, nhánh tạm đã gộp, browser, dev server do bạn tạo.
 Không xóa thứ gì không thuộc nhiệm vụ này.
 
 **F. Báo cáo ngắn** cho người dùng (số lỗi phát hiện, hợp lệ, trùng, đã sửa, đã xác minh, còn lại; kết quả build và test;
