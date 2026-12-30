@@ -21,6 +21,7 @@ Bạn là người điều phối: giao việc cho sub-agent, tự xác minh, kh
 ## A. Chuẩn bị
 
 - Làm trên nhánh `feature/<slug>`, đồng bộ với main mới nhất.
+- Có `.claude/skills/verify-app/SKILL.md`: dùng nó để khởi động và lái app ở bước D. Chưa có: nói với người dùng rằng nên chạy `/verify-setup` trước, rồi vẫn làm tiếp.
 - Chạy build, lint, type check, test hiện có và ghi lại kết quả ban đầu. Lỗi có sẵn thì ghi rõ là có sẵn.
 - Xác định `acceptance_dir` trong `product/STATE.md`. Lần đầu: chọn thư mục khớp cách tổ chức test của dự án và ghi vào đó.
 
@@ -40,7 +41,7 @@ Từ đây `acceptance_dir` là vùng khóa.
 
 Gọi sub-agent `feature-builder` (mỗi lúc chỉ một agent sửa code). Giao: spec, mockup đã chọn, `acceptance_dir`, và danh sách test đang hỏng.
 
-Agent này không được sửa tệp trong vùng khóa. Nếu nó cho rằng một test sai, nó phải dừng và báo lại; bạn đối chiếu với spec:
+Hook chặn agent này ghi vào vùng khóa. Khi nó báo một test sai, bạn đối chiếu với spec:
 - Test sai so với spec: bạn sửa test, commit riêng, ghi lý do và mã khóa mới vào STATE.md.
 - Spec mơ hồ hoặc cần đổi kịch bản: dừng, hỏi người dùng. Không tự đổi hợp đồng.
 
@@ -59,7 +60,7 @@ Trượt thì quay lại bước C. Cùng một lỗi trượt 3 lần: dừng, 
 
 ## E. Mở PR
 
-- Push nhánh `feature/<slug>`, mở PR vào main. Không tự merge.
+- Push nhánh `feature/<slug>`, mở PR vào main. Người dùng merge.
 - Mô tả PR: liên kết spec; bảng từng `AC-n` với tên test và kết quả; kết quả build, lint, test; ảnh Desktop và Mobile;
   mức rủi ro; cách lùi lại; những gì chưa kiểm được.
 - Cập nhật STATE.md: chặng `build`, trạng thái `chờ merge`, số PR.
@@ -69,4 +70,3 @@ Trượt thì quay lại bước C. Cùng một lỗi trượt 3 lần: dừng, 
 ## Không làm ở chặng này
 
 Không thêm tính năng ngoài spec. Không refactor lớn không liên quan. Không xóa, bỏ qua hay nới test để cho qua.
-Không push lên main.

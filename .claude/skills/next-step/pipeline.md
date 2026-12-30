@@ -31,9 +31,19 @@ acceptance_dir: tests/acceptance
 
 ## Luật chung cho mọi chặng
 
-1. Không push lên main, không force push. Làm trên nhánh, mở PR, người dùng merge.
-2. Không tự phát minh yêu cầu nghiệp vụ. Thiếu thông tin thì hỏi ở chặng spec, không đoán ở chặng build.
-3. Chỉ dùng môi trường và dữ liệu thử. Không đọc tệp `.env` thật.
-4. Mỗi chặng tối đa 3 lần thử cho cùng một lỗi. Quá 3 lần: dừng, ghi `bị chặn` kèm bằng chứng vào STATE.md, báo người dùng.
+Những gì hook và `settings.json` đã chặn (xem `.claude/README.md`) không nhắc lại ở đây. Phần dưới là những phán đoán máy chưa chặn được.
+
+1. Làm trên nhánh, mở PR, người dùng merge.
+2. Thiếu thông tin nghiệp vụ thì hỏi ở chặng spec, không đoán ở chặng build.
+3. Chỉ thao tác trên dữ liệu thử.
+4. Cùng một lỗi tối đa 3 lần thử. Quá 3 lần: dừng, ghi `bị chặn` kèm bằng chứng vào STATE.md, báo người dùng.
 5. Thay đổi cấu trúc dữ liệu luôn là rủi ro cao và phải chạy được với code cũ.
-6. Không báo thành công khi chưa thật sự chạy kiểm tra.
+6. Kết quả kiểm tra phải là kết quả vừa chạy thật.
+7. Có `.claude/skills/verify-app/SKILL.md` thì dùng nó để khởi động, lái app và chụp bằng chứng.
+8. Phải nhắc agent cùng một điều lần thứ hai: chạy `/correct` để biến nó thành thứ máy bắt được.
+
+## Lệnh phụ trợ
+
+- `/verify-setup`: chạy một lần cho mỗi dự án, sinh ra skill `verify-app`.
+- `/correct [mô tả lỗi]`: biến lỗi lặp lại thành lint, test hoặc hook.
+- `/next-step`: xem đang ở đâu và làm gì tiếp.
