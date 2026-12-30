@@ -25,7 +25,7 @@ for seg in re.split(r"&&|\|\||[;|\n]", cmd):
         deny("Bị chặn: không push lên main. Push nhánh làm việc và mở PR để người dùng merge.")
     if not refs:
         try:
-            branch = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"],
+            branch = subprocess.run(["git", "symbolic-ref", "--short", "HEAD"],
                                     capture_output=True, text=True).stdout.strip()
         except Exception:
             branch = ""
